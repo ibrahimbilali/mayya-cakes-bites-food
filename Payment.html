@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MAYYAAH - Payment</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #fff8f0;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .payment-box {
+            background: white;
+            padding: 30px;
+            max-width: 400px;
+            margin: auto;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px #ccc;
+        }
+
+        h1 {
+            color: #8b4513;
+        }
+
+        input, select {
+            width: 90%;
+            padding: 12px;
+            margin: 10px;
+        }
+
+        button {
+            background: #8b4513;
+            color: white;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            width: 95%;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="payment-box">
+
+    <h1>MAYYAAH CAKES BITES FOOD</h1>
+
+    <h2>Payment Page</h2>
+
+    <form id="paymentForm">
+
+        <select id="method" required>
+            <option value="">Choose Payment Method</option>
+            <option>M-Pesa</option>
+            <option>Airtel Money</option>
+            <option>Mixx by Yas</option>
+        </select>
+
+        <input type="tel" id="phone"
+        placeholder="Enter Phone Number" required>
+
+        <input type="number" id="amount"
+        placeholder="Enter Amount (TZS)" min="1" required>
+
+        <button type="submit">Proceed to Pay</button>
+
+    </form>
+
+    <p id="message"></p>
+
+</div>
+
+<script>
+
+document.getElementById("paymentForm").addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    let method = document.getElementById("method").value;
+    let phone = document.getElementById("phone").value;
+    let amount = document.getElementById("amount").value;
+
+    document.getElementById("message").innerHTML =
+    "Payment Details Received!<br>" +
+    "Method: " + method + "<br>" +
+    "Phone: " + phone + "<br>" +
+    "Amount: TZS " + amount +
+    "<br><br>This is a DEMO transaction.";
+
+});
+
+</script>
+
+</body>
+</html>
